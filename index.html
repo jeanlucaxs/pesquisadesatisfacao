@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Avaliação</title>
+    <style>
+        /* Ajustes base para ocupar a tela toda */
+        html, body { margin: 0; padding: 0; width: 100%; background-color: #f4f4f4; }
+        body { font-family: Helvetica, Arial, sans-serif; text-align: center; }
+        
+        .container { padding: 10px; box-sizing: border-box; }
+        
+        .box { background: #ffffff; border: 1px solid #cccccc; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        
+        h2 { font-size: 22px; color: #333; margin: 10px 0 20px 0; }
+        
+        /* Grid de botões ocupando 100% */
+        .grid-notas { width: 100%; overflow: hidden; }
+        
+        .botao-nota { 
+            width: 18%; /* Aproximadamente 5 por linha */
+            height: 80px; 
+            margin: 1%; 
+            float: left; 
+            display: block;
+            line-height: 80px; 
+            color: white; 
+            font-weight: bold; 
+            font-size: 24px; 
+            border-radius: 8px; 
+            text-decoration: none;
+            cursor: pointer;
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.3);
+        }
+
+        /* Cores do Degradê */
+        .n1 { background: #e63946; } .n2 { background: #f25c54; } .n3 { background: #fb8500; }
+        .n4 { background: #ffb703; } .n5 { background: #ffd60a; } .n6 { background: #e9ed0c; }
+        .n7 { background: #99d98c; } .n8 { background: #52b788; } .n9 { background: #2d936c; } .n10 { background: #1b4332; }
+
+        #sessao-comentario { display: none; padding: 10px; }
+        
+        /* Textarea ocupando a largura total disponível */
+        textarea { 
+            width: 100%; 
+            height: 150px; 
+            border: 2px solid #bbb; 
+            font-size: 20px; 
+            padding: 10px; 
+            border-radius: 8px; 
+            box-sizing: border-box; /* Garante que o padding não estoure a largura */
+            font-family: Helvetica, Arial, sans-serif;
+        }
+
+        .btn-enviar { 
+            background: #007aff; 
+            color: #ffffff; 
+            border: none; 
+            width: 100%; /* Botão de enviar também ocupa tudo */
+            padding: 20px; 
+            font-size: 22px; 
+            border-radius: 8px; 
+            margin-top: 20px; 
+            cursor: pointer; 
+            -webkit-appearance: none; 
+        }
+        
+        #mensagem-final { display: none; padding: 40px 10px; }
+        #mensagem-final h1 { color: #2d936c; font-size: 40px; }
+        
+        /* Limpar o float */
+        .clearfix:after { content: ""; display: table; clear: both; }
+    </style>
+
+    <script type="text/javascript">
+        function selecionarNota(nota) {
+            document.getElementById('nota_input').value = nota;
+            document.getElementById('formulario-inicial').style.display = 'none';
+            document.getElementById('sessao-comentario').style.display = 'block';
+        }
+
+        function enviadoComSucesso() {
+            document.getElementById('sessao-comentario').style.display = 'none';
+            document.getElementById('mensagem-final').style.display = 'block';
+            
+            setTimeout(function() {
+                window.location.reload();
+            }, 5000);
+        }
+    </script>
+</head>
+<body>
+
+    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(this.getAttribute('data-sent')=='yes') enviadoComSucesso();"></iframe>
+
+    <div class="container">
+        <div class="box">
+            
+            <div id="formulario-inicial">
+                <h2 id="pergunta-titulo">Qual foi a qualidade do seu atendimento?</h2>
+                <div class="grid-notas clearfix">
+                    <div class="botao-nota n1" onclick="selecionarNota(1)">1</div>
+                    <div class="botao-nota n2" onclick="selecionarNota(2)">2</div>
+                    <div class="botao-nota n3" onclick="selecionarNota(3)">3</div>
+                    <div class="botao-nota n4" onclick="selecionarNota(4)">4</div>
+                    <div class="botao-nota n5" onclick="selecionarNota(5)">5</div>
+                    <div class="botao-nota n6" onclick="selecionarNota(6)">6</div>
+                    <div class="botao-nota n7" onclick="selecionarNota(7)">7</div>
+                    <div class="botao-nota n8" onclick="selecionarNota(8)">8</div>
+                    <div class="botao-nota n9" onclick="selecionarNota(9)">9</div>
+                    <div class="botao-nota n10" onclick="selecionarNota(10)">10</div>
+                </div>
+            </div>
+
+            <div id="sessao-comentario">
+                <h2>Diga mais sobre seu atendimento:</h2>
+                <form action="https://docs.google.com/forms/u/0/d/e/1FAIpQLSdRT7nHvOANTvGugdq3ZQRAjlH2VS1aHvwlhEPTAMSt-S_1kQ/formResponse" 
+                      method="POST" 
+                      target="hidden_iframe" 
+                      accept-charset="UTF-8"
+                      onsubmit="document.getElementById('hidden_iframe').setAttribute('data-sent', 'yes');">
+                    
+                    <input type="hidden" id="nota_input" name="entry.308764376" value="">
+                    <input type="hidden" name="_charset_" value="UTF-8">
+
+                    <textarea name="entry.304332338" placeholder="Opcional..."></textarea>
+                    <input type="submit" value="Enviar Avaliação" class="btn-enviar">
+                </form>
+            </div>
+
+            <div id="mensagem-final">
+                <h1>Obrigado!</h1>
+                <p>Sua avaliação é muito importante.</p>
+                <p><small style="color: #999;"></small></p>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
